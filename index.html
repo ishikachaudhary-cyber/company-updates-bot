@@ -1,0 +1,42 @@
+<html>
+<head>
+  <title>Company Bot</title>
+</head>
+<body>
+
+<h2>Ask About Company Updates</h2>
+
+<input id="question" style="width:300px;" placeholder="Ask: When did we do Release A?">
+<button onclick="askBot()">Ask</button>
+
+<p id="answer"></p>
+
+<script>
+async function askBot() {
+    let q = document.getElementById("question").value;
+
+    // 1. Get updates from Google Sheet
+    let updates = await fetch("https://script.google.com/macros/s/AKfycbzYZfNrGDW8WMzg-3nVpvuuRnH5KWGdy7ob6S6vg62_7O8PB3RieKnqtp-jcYurfl-BjA/exec").then(r => r.json());
+
+    // 2. Use Gemini (free)
+    let result = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=AIzaSyDHpTOYImSEcU8wY51dqhPsx7Giy7JhcaU", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            contents: [{
+                parts: [{
+                    text: "Here is the company update log:\n" +
+                          JSON.stringify(updates) +
+                          "\n\nAnswer this question using only the data above:\n" + q
+                }]
+            }]
+        })
+    }).then(r => r.json());
+
+    document.getElementById("answer").innerText =
+      result.candidates[0].content.parts[0].text;
+}
+</script>
+
+</body>
+</html>

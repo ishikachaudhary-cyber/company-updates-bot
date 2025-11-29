@@ -1,0 +1,31 @@
+<html>
+<body>
+
+<h2>Add Business Update</h2>
+
+<input id="date" type="date"><br><br>
+<input id="time" type="time"><br><br>
+<input id="title" placeholder="Title"><br><br>
+<textarea id="details" placeholder="Details"></textarea><br><br>
+
+<button onclick="save()">Save Update</button>
+
+<script>
+async function save() {
+    await fetch("https://script.google.com/macros/s/AKfycbzYZfNrGDW8WMzg-3nVpvuuRnH5KWGdy7ob6S6vg62_7O8PB3RieKnqtp-jcYurfl-BjA/exec", {
+        method: "POST",
+        body: JSON.stringify({
+            secret: "ADMIN-SECRET-123",
+            date: date.value,
+            time: time.value,
+            title: title.value,
+            details: details.value
+        })
+    });
+
+    alert("Saved!");
+}
+</script>
+
+</body>
+</html>
